@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>化妆品商城·我的购物车</title>
+<link th:href="@{/css/bootstrap.css}" rel="stylesheet">
+<script th:src="@{/js/jquery-3.3.1.min.js}"></script>
+<script th:src="@{/js/bootstrap.min.js}"></script>
+<style type="text/css">
+        #listDiv {
+            margin: 15px auto;
+            width: 900px;
+            height: 67%;
+        }
+		img{
+        	margin:0;
+        	padding: 0;
+        	width: 100px;
+        }
+
+		.table tbody tr td{
+            vertical-align: middle;
+        }
+    </style>
+<script type="text/javascript">
+	$(function(){
+		$(".quantity").change(function(){
+			var cartid = $(this).attr("cartid");
+			$("#bt"+cartid).trigger("click");
+		})
+	})
+</script>
+</head>
+<body>
+<th:block th:include="common/top_bar :: body" />
+<div id="listDiv">
+    <table class="table table-bordered table-sm table-hover" style="width: 900px; text-align: center;">
+        <thead>
+        <tr>
+            <th>商品名</th>
+            <th>展示图</th>
+            <th>描述</th>
+            <th>单价</th>
+            <th>选择数量</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+            <th:block th:each="cartProd : ${cartProds}">
+                <tr>
+                    <td th:text="${cartProd.productName}"></td>
+                    <td><img th:src="@{/images/{image}(image=${cartProd.productImage})}"></td>
+                    <td th:text="${cartProd.productDetail}"></td>
+                    <td th:text="${cartProd.productPrice}"></td>
+                    <td>
+                    	<form th:action="@{/change_quantity}" method="post" th:id="'quantity_form' + ${cartProd.cartId}">
+	                    	<input type="number" th:attr="cartid=${cartProd.cartId}" class="quantity" name="quantity" min="1" th:max="${cartProd.productStock}" th:value="${cartProd.quantity}" style="width:70px;">
+	                    	<input type="hidden" name="cart_id" th:value="${cartProd.cartId}">
+	                    	<input type="submit" th:id="'bt' + ${cartProd.cartId}" hidden />
+                    	</form>
+                    </td>
+                    <td>
+                    	<div style="width: 50px;">
+                        <a th:href="@{/delete_cart(id=${cartProd.cartId})}" class="btn btn-danger btn-sm" role="button">移除</a>
+                        </div>
+                    </td>
+                </tr>
+            </th:block>
+        </tbody>
+    </table>
+    <th:block th:if="${cartTotalPrice != 0}">
+    <span style="font-size: 18px; float: right; margin-right: 20px;">
+        	总价:  <span style="color:red;" th:text="${cartTotalPrice}"></span> 元
+    </span>
+    <br/>
+    <br/>
+    <div style="float: right; margin-right: 20px;">
+            <a th:href="@{/submit_order}" class="btn btn-primary btn-sm" role="button">提交订单</a>
+        </div>
+    </th:block>
+    <th:block th:if="${cartTotalPrice == 0}">
+	    <br/>
+    	<div style="float: right; margin-right: 20px;">
+            <a th:href="@{/product_list}" class="btn btn-primary btn-sm" role="button">前去购物</a>
+        </div>
+    </th:block>
+</div>
+</body>
+</html>

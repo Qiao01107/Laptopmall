@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>化妆品商城·提交订单成功</title>
+<link th:href="@{/css/bootstrap.css}" rel="stylesheet">
+<script th:src="@{/js/jquery-3.3.1.min.js}"></script>
+<script th:src="@{/js/bootstrap.min.js}"></script>
+<style type="text/css">
+#listDiv {
+	margin: 15px auto;
+	width: 900px;
+	height: 67%;
+}
+
+img {
+	margin: 0;
+	padding: 0;
+	width: 100px;
+}
+
+.table tbody tr td {
+	vertical-align: middle;
+}
+</style>
+</head>
+<body>
+	<th:block th:include="common/top_bar :: body" />
+	<div id="listDiv">
+		<h3 style="text-align: center;">提交订单成功</h3>
+		<br /> <br />
+		<div>
+			<a th:href="@{/product_list}" class="btn btn-primary btn-sm" role="button">&lt;&lt; 继续购物</a>
+			<a th:href="@{/order_detail(order_id=${orderId})}" class="btn btn-primary btn-sm" role="button">查看订单详情 &gt;&gt;</a>
+		</div>
+		<br />
+	</div>
+</body>
+</html>

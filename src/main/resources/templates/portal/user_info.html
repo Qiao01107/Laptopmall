@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>化妆品商城·我的信息</title>
+<link th:href="@{/css/bootstrap.css}" rel="stylesheet">
+<script th:src="@{/js/jquery-3.3.1.min.js}"></script>
+<script th:src="@{/js/bootstrap.min.js}"></script>
+	<style type="text/css">
+        .form-group,#main {
+            margin: 0 auto;
+            width: 300px;
+        }
+        #main {
+        	margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<th:block th:include="common/top_bar :: body" />
+<br/>
+<br/>
+<div id="main">
+	<h4 style="text-align: center">我的信息</h4>
+
+    <form th:action="@{/save_user}" method="post" class="input-group-sm">
+        <div class="form-group input-group-sm">
+            <label for="login_name">登录名:</label><span style="float: right;color:red;" th:text="${info}"></span>
+            <input type="text" name="login_name" id="login_name" class="form-control"
+                    maxlength="20" th:value="${CURRENT_USER.loginName}" disabled required/>
+        </div>
+        <div class="form-group input-group-sm">
+            <label for="real_name">真实姓名:</label>
+            <input type="text" name="real_name" id="real_name" class="form-control" th:value="${CURRENT_USER.realName}" required/>
+        </div>
+        <div class="form-group input-group-sm">
+            <label for="phone">联系方式:</label>
+            <input type="text" name="phone" id="phone" class="form-control" th:value="${CURRENT_USER.phone}" required/>
+        </div>
+        <div class="form-group input-group-sm">
+            <label for="address">收货地址:</label>
+            <input type="text" name="address" id="address" class="form-control" th:value="${CURRENT_USER.address}" required/>
+        </div>
+         <br/>
+        <button type="submit" class="btn btn-primary btn-block" id="bt">保存</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>化妆品商城·订单详情</title>
+<link th:href="@{/css/bootstrap.css}" rel="stylesheet">
+<script th:src="@{/js/jquery-3.3.1.min.js}"></script>
+<script th:src="@{/js/bootstrap.min.js}"></script>
+<style type="text/css">
+        #listDiv {
+            margin: 15px auto;
+            width: 900px;
+            height: 67%;
+        }
+		img{
+        	margin:0;
+        	padding: 0;
+        	width: 100px;
+        }
+		.table tbody tr td{
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+<th:block th:include="common/top_bar :: body" />
+<div id="listDiv">
+	<div>
+    <span><strong>订单号:<span th:text="${order.id}"></span></strong></span>
+    <div style="float: right;">
+            <a th:href="@{/list_order}" class="btn btn-primary btn-sm" role="button">返回</a>
+        </div>
+    </div>
+    <br/>
+    <table class="table table-bordered table-sm table-hover" style="width: 900px; text-align: center;">
+        <thead>
+        <tr>
+            <th>商品名</th>
+            <th>展示图</th>
+            <th>单价</th>
+            <th>数量</th>
+            <th>小计</th>
+        </tr>
+        </thead>
+        <tbody>
+            <th:block th:each="orderItem : ${orderItems}">
+                <tr>
+                    <td th:text="${orderItem.productName}"></td>
+                    <td><img th:src="@{/images/{image}(image=${orderItem.productImage})}"></td>
+                    <td th:text="${orderItem.productPrice}"></td>
+                    <td th:text="${orderItem.quantity}"></td>
+                    <td th:text="${orderItem.totalPrice}"></td>
+                </tr>
+            </th:block>
+        </tbody>
+    </table>
+    <span style="font-size: 18px; float: right; margin-right: 20px;">
+        	总计: <span th:text="${order.payment}"></span> 元
+    </span>
+</div>
+</body>
+</html>

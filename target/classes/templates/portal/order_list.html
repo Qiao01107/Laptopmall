@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>化妆品商城·我的订单</title>
+<link th:href="@{/css/bootstrap.css}" rel="stylesheet">
+<script th:src="@{/js/jquery-3.3.1.min.js}"></script>
+<script th:src="@{/js/bootstrap.min.js}"></script>
+<style type="text/css">
+        #listDiv {
+            margin: 50px auto;
+            width: 900px;
+            height: 67%;
+        }
+
+		.table tbody tr td{
+            vertical-align: middle;
+        }
+
+    </style>
+</head>
+<body>
+<th:block th:include="common/top_bar :: body" />
+<div id="listDiv">
+    <table class="table table-bordered table-sm table-hover" style="width: 900px; text-align: center;">
+        <thead>
+        <tr>
+            <th>订单号</th>
+            <th>订单金额</th>
+            <th>下单时间</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+            <th:block th:each="order : ${pageInfo.list}">
+                <tr>
+                    <td th:text="${order.id}"></td>
+                    <td th:text="${order.payment}"></td>
+                    <td th:text="${#dates.format(order.payTime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                    <td>
+                        <a th:href="@{/order_detail(order_id=${order.id})}" class="btn btn-primary btn-sm" role="button">订单详情</a>
+                    </td>
+                </tr>
+            </th:block>
+        </tbody>
+    </table>
+
+    <span style="font-size: 18px;">
+        第&nbsp;<span th:text="${pageInfo.currentPage}"></span>&nbsp;/&nbsp;<span th:text="${pageInfo.totalPage}"></span>&nbsp;页
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;总订单数 <span th:text="${pageInfo.totalCount}"></span>
+    </span>
+    <ul class="pagination" style="float: right;">
+        <li class="page-item"><a class="page-link" th:href="@{/list_order(currentPage=1)}">&laquo;</a></li>
+        <li class="page-item"><a class="page-link" th:href="@{/list_order(currentPage=${pageInfo.prevPage})}">上一页</a></li>
+        <li class="page-item"><a class="page-link" th:href="@{/list_order(currentPage=${pageInfo.nextPage})}">下一页</a></li>
+        <li class="page-item"><a class="page-link" th:href="@{/list_order(currentPage=${pageInfo.totalPage})}">&raquo;</a></li>
+    </ul>
+
+</div>
+</body>
+</html>

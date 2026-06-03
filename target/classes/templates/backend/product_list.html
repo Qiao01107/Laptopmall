@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>化妆品商城·商品管理</title>
+<link th:href="@{/css/bootstrap.css}" rel="stylesheet">
+<script th:src="@{/js/jquery-3.3.1.min.js}"></script>
+<script th:src="@{/js/bootstrap.min.js}"></script>
+<style type="text/css">
+        #listDiv {
+            margin: 15px auto;
+            width: 900px;
+            height: 67%;
+        }
+		.table tbody tr td{
+			vertical-align: middle;
+        }
+        img{
+        	margin:0;
+        	padding: 0;
+        	width: 100px;
+        }
+		#stock{
+			margin:0 20px;
+		}
+        input, select {
+            margin: 0px 10px;
+        }
+    </style>
+    <script type="text/javascript">
+	    function goPage(page) {
+	        $("#currentPage").val(page);
+	        $("#queryFrom").submit();
+	    }
+
+	    $(function(){
+	    	if([[${pageInfo.currentPage}]] > [[${pageInfo.totalPage}]] && [[${pageInfo.totalPage}]] != 0){
+	    		$("#currentPage").val(1);
+	    		$("#queryFrom").submit();
+	    	}
+	    });
+    </script>
+</head>
+<body>
+<th:block th:include="common/top_bar :: body" />
+<div id="listDiv">
+    <div style="height: 40px;">
+        <form th:action="@{/product_list}" method="post" id="queryFrom"
+              class="form-inline input-group-sm"
+              role="form" style="float: left;">
+			关键字:
+            <input type="text" class="form-control" name="keyword" style="width: 110px;" th:value="${qo.keyword}">
+			品牌:
+            <select class="form-control" name="brand_id">
+                <option value="0">-不限-</option>
+                <th:block th:each="brand : ${brands}">
+                	<option th:value="${brand.id}" th:selected="${qo.brandId == brand.id}" th:text="${brand.name}"></option>
+                </th:block>
+            </select>
+            <input id="currentPage" name="current_page" type="hidden" th:value="${qo.currentPage}">
+            <button type="submit" class="btn btn-primary btn-sm">筛选</button>
+        </form>
+
+        <div style="float: right;">
+            <a th:href="@{/brand_edit}" class="btn btn-primary btn-sm" role="button">新增品类</a>
+            <a th:href="@{/edit_product}" class="btn btn-primary btn-sm" role="button">新增商品</a>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-sm table-hover" style="width: 900px; text-align: center;">
+        <thead>
+        <tr>
+            <th>商品名</th>
+            <th>展示图</th>
+            <th>描述</th>
+            <th>库存</th>
+            <th>单价</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+            <th:block th:each="prod : ${pageInfo.list}">
+                <tr>
+                    <td th:text="${prod.name}"></td>
+                    <td><img th:src="@{/images/{image}(image=${prod.image})}"></td>
+                    <td th:text="${prod.detail}"></td>
+                    <td><span id="stock" th:text="${prod.stock}"></span></td>
+                    <td th:text="${prod.price}"></td>
+                    <td>
+                    <div style="width: 100px;">
+                        <a th:href="@{/edit_product(id=${prod.id})}" class="btn btn-primary btn-sm" role="button">编辑</a>
+                        <a th:href="@{/del_product(id=${prod.id})}" class="btn btn-danger btn-sm" role="button">删除</a>
+                    </div>
+                    </td>
+                </tr>
+            </th:block>
+        </tbody>
+    </table>
+
+    <span style="font-size: 18px;">
+        第&nbsp;<span th:text="${pageInfo.totalPage == 0 ? 0 : pageInfo.currentPage}"></span>&nbsp;/&nbsp;<span th:text="${pageInfo.totalPage}"></span>&nbsp;页
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;共 <span th:text="${pageInfo.totalCount}"></span> 件商品
+    </span>
+    <th:block th:if="${pageInfo.totalCount != 0}">
+	    <ul class="pagination" style="float: right;">
+	        <li class="page-item"><a class="page-link" href="#" onclick="goPage(1);">&laquo;</a></li>
+	        <li class="page-item"><a class="page-link" href="#" th:onclick="'goPage(' + ${pageInfo.prevPage} + ');'">上一页</a></li>
+	        <li class="page-item"><a class="page-link" href="#" th:onclick="'goPage(' + ${pageInfo.nextPage} + ');'">下一页</a></li>
+	        <li class="page-item"><a class="page-link" href="#" th:onclick="'goPage(' + ${pageInfo.totalPage} + ');'">&raquo;</a></li>
+	    </ul>
+    </th:block>
+
+</div>
+</body>
+</html>
